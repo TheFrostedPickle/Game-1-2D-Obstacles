@@ -1,0 +1,33 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Meteor : MonoBehaviour
+{
+
+    public float moveSpeed = 5f;
+    public float outOfBounds = -6f;
+
+    // Update is called once per frame
+    void Update()
+    {
+        CheckOutOfBounds();
+    }
+    
+    void CheckOutOfBounds()
+    {
+        Vector3 move = new Vector3(0, -1, 0) * moveSpeed * Time.deltaTime;
+        transform.position += move;
+
+        if (transform.position.y <= outOfBounds)
+        {
+
+            FindObjectOfType<GameManager>().AddScore(1);
+            Destroy(gameObject);
+        }
+        
+    }
+
+
+
+}
